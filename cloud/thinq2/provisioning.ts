@@ -9,8 +9,8 @@ export function routes(config: Config, ca: CA) {
         res.json({
             resultCode: '0000',
             result: {
-                apiServer: 'https://' + config.hostname + ':' + config.https_port.advertise,
-                mqttServer: 'ssl://' + config.hostname + ':' + config.mqtts_port.advertise,
+                apiServer: 'https://' + config.provisioning_hostname + ':' + config.https_port.advertise,
+                mqttServer: 'ssl://' + config.provisioning_hostname + ':' + config.mqtts_port.advertise,
             },
         })
     })
