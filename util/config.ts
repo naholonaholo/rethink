@@ -1,5 +1,6 @@
 export type RawConfig = {
     hostname: string
+    provisioning_hostname?: string  //  추가
     homeassistant: HAConfig
     ca_key_file: string
     ca_cert_file: string
@@ -20,6 +21,7 @@ export type RawConfig = {
 
 export type Config = {
     hostname: string
+    provisioning_hostname: string //  추가
     homeassistant: HAConfig
     ca_key_file: string
     ca_cert_file: string
@@ -80,5 +82,7 @@ export function normalize(config: RawConfig): Config {
         management_port: parsePort(config.management_port),
         thinq1_https_port: parsePort(config.thinq1_https_port ?? 46030),
         thinq1_port: parsePort(config.thinq1_port ?? 47878),
+         //  추가
+        provisioning_hostname: config.provisioning_hostname ?? config.hostname,
     }
 }
